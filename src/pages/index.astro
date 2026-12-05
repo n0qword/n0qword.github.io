@@ -14,6 +14,9 @@ const formatDate = (d: Date) =>
 <Layout title={`${SITE.name} research blog`} description={SITE.description}>
   <h1>Recent Posts</h1>
   <div class="page-sep" aria-hidden="true"></div>
+  {posts.length === 0 && (
+    <p style="color: var(--muted); font-size: 0.9em;">no posts yet</p>
+  )}
   <ul class="post-list" id="post-list">
     {posts.map((post, i) => (
       <li data-tags={(post.data.tags ?? []).join(",")} class={i >= INITIAL_COUNT ? "hidden-more" : ""}>
